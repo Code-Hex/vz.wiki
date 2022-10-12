@@ -3,7 +3,7 @@
 3. Open Terminal, type `sudo nvram boot-args="amfi_get_out_of_my_way=1 ipc_control_port_options=0"` (Note: this command lowers system security, e.g. you may not be able to use google chrome or electron based apps, such as discord)
 4. Restart
 5. Add `com.apple.private.virtualization` entitlement and set value as `true`
-6. Run `codesign` and `go build` your binary with `-tags private`
+6. Run `codesign` and `go build` your binary with `-tags debug`
 7. Enjoy your debugging
 8. After debugging, run the following command in terminal to reset your boot-args: `sudo nvram boot-args=""`
 9. After debugging, you should enable SIP again: run `csrutil enable` from recovery mode. (Note: some apps, such as Netflix, will stop working after you enable SIP, so you may have to keep SIP disabled to use specific apps, although this is not recommended)
