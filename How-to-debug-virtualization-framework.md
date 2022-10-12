@@ -11,3 +11,62 @@
 Note: If you have problems with csrutil command (failed). Go to System Preferences, Privacy & Security, disable FileVault, enable it, and choose to allow unlock disk from iCloud option. If you have multiple macOS installations, you should set the startup disk to the macOS install that you're changing SIP for.
 
 (This article is based on https://www.applegamingwiki.com/wiki/PlayCover#Login_Fixes)
+
+## Start debug
+
+First, you have to add these code
+
+```go
+debugStub, err := vz.NewGDBDebugStubConfiguration(8888)
+if err != nil {
+	log.Fatalf("gdb debug stub creation failed: %s", err)
+}
+config.SetDebugStubVirtualMachineConfiguration(debugStub)
+```
+
+Run the binary and start VM. Let's wake up `lldb` on another terminal session.
+
+> ※ Hopefully someone will write more about it.
+
+```sh
+$ lldb
+(lldb) gdb-remote localhost:8888
+Process 1 stopped
+* thread #1, name = 'CPU1', stop reason = signal SIGSTOP
+    frame #0: 0xffffff80089ba014
+error: memory read failed for 0xffffff80089ba000
+Target 0: (No executable module.) stopped.
+(lldb) bt
+* thread #1, name = 'CPU1', stop reason = signal SIGSTOP
+  * frame #0: 0xffffff80089ba014
+    frame #1: 0xffffff80089ba044
+    frame #2: 0xffffff80089c5750
+    frame #3: 0xffffff80080f0fa0
+    frame #4: 0xffffff80080f1244
+    frame #5: 0xffffff80089ba81c
+    frame #6: 0xffffff8008d116f8
+    frame #7: 0xffffff8008d1250c
+    frame #8: 0xffffff8008d103d0
+(lldb) c
+Process 1 resuming
+(lldb) process status
+Process 1 is running.
+(lldb) process interrupt
+Process 1 stopped
+* thread #1, name = 'CPU1', stop reason = signal SIGSTOP
+    frame #0: 0xffffff80089ba014
+error: memory read failed for 0xffffff80089ba000
+Target 0: (No executable module.) stopped.
+(lldb) bt
+* thread #1, name = 'CPU1', stop reason = signal SIGSTOP
+  * frame #0: 0xffffff80089ba014
+    frame #1: 0xffffff80089ba044
+    frame #2: 0xffffff80089c5750
+    frame #3: 0xffffff80080f0fa0
+    frame #4: 0xffffff80080f1244
+    frame #5: 0xffffff80089ba81c
+    frame #6: 0xffffff8008d116f8
+    frame #7: 0xffffff8008d1250c
+    frame #8: 0xffffff8008d103d0
+(lldb) ^D
+```
