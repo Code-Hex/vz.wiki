@@ -1,0 +1,1 @@
+- [API Availability and Target Conditionals](https://epir.at/2019/10/30/api-availability-and-target-conditionals/)
