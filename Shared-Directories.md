@@ -1,4 +1,9 @@
-## virtio-fs
+Shared directories allow you expose specific directories in the macOS file system to the guest operating system running in a VM, this allows your user to share files between the host and guest operating system. To enable shared directory device support in Linux, configure the Linux guest kernel to enable the [`CONFIG_VIRTIO_FS`](https://www.kernelconfig.io/config_virtio_fs) support.
+
+**Note**
+> Shared directories in macOS VMs are only available in macOS 13 and later.
+
+## Overview
 
 Use `vz.VirtioFileSystemDeviceConfiguration` to create a Virtio file system device which allows the host to expose directories to a guest using a [tag](https://developer.apple.com/documentation/virtualization/vzvirtiofilesystemdeviceconfiguration/3787643-tag?language=objc) label.
 
@@ -87,4 +92,9 @@ Mounting a shared directory requires the user to execute a command in a terminal
 
 The tag argument is the file system device configuration label — Projects in the single directory case and `myfiles` in the multiple directory case in these examples — and `directory` is the mount point in the guest file system to which the framework attaches the shared directories.
 
-This article is followed by https://developer.apple.com/documentation/virtualization/vzvirtiofilesystemdeviceconfiguration?language=objc
+## Refs
+
+Most of the content on this page has been copied from
+
+- https://developer.apple.com/documentation/virtualization/vzvirtiofilesystemdeviceconfiguration?language=objc
+- https://developer.apple.com/documentation/virtualization/shared_directories?language=objc
