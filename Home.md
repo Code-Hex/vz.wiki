@@ -18,6 +18,7 @@ You need PCI support in any case as the Virtio devices are on the PCI bus. It ca
 - Must be enabled [`CONFIG_VIRTIO_BLK`](https://www.kernelconfig.io/CONFIG_VIRTIO_BLK) to use the block device.
   - Only RAW disk images on APFS are supported. Other formats are not supported.
 - Must be enabled [`CONFIG_VIRTIO_NET`](https://www.kernelconfig.io/CONFIG_VIRTIO_NET) to use the network device.
+  - With NAT, based on the MAC address used for the device　the IP address of the VM can be found in `/var/db/dhcpd_leases`.
 - [Shared Directories](https://github.com/Code-Hex/vz/wiki/Shared-Directories)
 
 ### Request Stop
