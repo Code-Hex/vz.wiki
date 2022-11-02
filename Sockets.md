@@ -26,7 +26,7 @@ if len(socketDevices) != 1 {
 socketDevice := socketDevices[0]
 ```
 
-## Connect from guest to host
+### Connect from guest to host
 
 To connect the guest to the host, the [`socat`](http://www.dest-unreach.org/socat/) is used here. socat supports the VSOCK family required for this communication, which is very useful as it can behave both as a client and as a server.
 
@@ -67,7 +67,7 @@ $ echo Hello, World from guest! | socat - VSOCK-CONNECT:2:4321
 Hello, World from guest!
 ```
 
-## Connecting from host to guest
+### Connecting from host to guest
 
 In this example, a socket connection is made from the host to the guest, and messages are exchanged such that the guest returns messages written by the host.
 
