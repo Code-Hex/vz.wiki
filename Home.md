@@ -20,8 +20,27 @@ You need PCI support in any case as the Virtio devices are on the PCI bus. It ca
 - Must be enabled [`CONFIG_VIRTIO_NET`](https://www.kernelconfig.io/CONFIG_VIRTIO_NET) to use the network device.
 - [Shared Directories](https://github.com/Code-Hex/vz/wiki/Shared-Directories)
 
+### Request Stop
+
+[Request Stop in Virtualization.framework](https://developer.apple.com/documentation/virtualization/vzvirtualmachine/3656700-requeststopwitherror?language=objc) depends on the CPU you are using.
+
+On Apple Silicon Macs, the shutdown is signaled through the PL061. In order to use it, the kernel needs to be compiled with that device ([`CONFIG_GPIO_PL061`](https://www.kernelconfig.io/CONFIG_GPIO_PL061)). From user space, a process like [`acpid`](https://wiki.alpinelinux.org/wiki/Busybox_acpid) can turn the event into an action. [`CONFIG_INPUT_EVDEV`](https://www.kernelconfig.io/CONFIG_INPUT_EVDEV) and [`CONFIG_KEYBOARD_GPIO`](https://www.kernelconfig.io/CONFIG_KEYBOARD_GPIO) must also be enabled for these processes to handle events.
+
+If you want to handle with `acpid` in such as an init script, you can use the following scripts for a shutdown.
+
+```sh
+mkdir -p /etc/acpi/PWRF
+echo '#!/bin/sh' > /etc/acpi/PWRF/00000080
+echo 'poweroff' >> /etc/acpi/PWRF/00000080
+chmod +x /etc/acpi/PWRF/00000080
+acpid
+```
+
+On Intel Macs, the stop request is done through the ICH9. The PM1_STS’s Power Button Status (PWRBTN_STS) is set in response to the request.
+
 ### Refs
 
 - [Want knowledge document for virtio](https://github.com/Code-Hex/vz/issues/61)
 - [Virtualization framework, linux environment](https://developer.apple.com/forums/thread/718616?answerId=733935022#733935022)
+- [Virtualization.framework - Request stop?](https://developer.apple.com/forums/thread/702160)
 
