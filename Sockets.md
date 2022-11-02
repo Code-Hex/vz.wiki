@@ -25,3 +25,44 @@ if len(socketDevices) != 1 {
 }
 socketDevice := socketDevices[0]
 ```
+
+## Connect from guest to host
+
+To connect the guest to the host, the [`socat`](http://www.dest-unreach.org/socat/) is used here. socat supports the VSOCK family required for this communication, which is very useful as it can behave both as a client and as a server.
+
+In this example, echo server is served using `socketDevice` to wait for connections from guests:
+
+```go
+listener, err := socketDevice.Listen(4321)
+if err != nil {
+	return err
+}
+defer listener.Close()
+
+log.Println("host is waiting on:", listener.Addr()) // host is waiting on: 2:4321
+
+go func() {
+	for {
+		conn, err := listener.Accept()
+		if err != nil {
+			log.Printf("failed to accept connection: %v", err)
+			return
+		}
+		go func() {
+			defer conn.Close()
+			_, err := io.Copy(conn, conn)
+			if err != nil {
+				log.Println("error in copy: ", err)
+			}
+
+		}()
+	}
+}()
+```
+
+Send messages as a guest with `socat` as the client. If successful, the message sent will be returned.
+
+```sh
+$ echo Hello, World! | socat - VSOCK-CONNECT:2:4321
+Hello, World!
+```
