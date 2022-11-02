@@ -17,6 +17,7 @@ You need PCI support in any case as the Virtio devices are on the PCI bus. It ca
 - Must be enabled [`CONFIG_VIRTIO_BALLOON`](https://www.kernelconfig.io/CONFIG_VIRTIO_BALLOON) to use the memory balloon device.
 - Must be enabled [`CONFIG_VIRTIO_BLK`](https://www.kernelconfig.io/CONFIG_VIRTIO_BLK) to use the block device.
   - Only RAW disk images on APFS are supported. Other formats are not supported.
+- Must be enabled [`CONFIG_VIRTIO_NET`](https://www.kernelconfig.io/CONFIG_VIRTIO_NET) to use the network device.
 - [Shared Directories](https://github.com/Code-Hex/vz/wiki/Shared-Directories)
 
 ### Refs
