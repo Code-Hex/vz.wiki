@@ -63,6 +63,39 @@ go func() {
 Send messages as a guest with `socat` as the client. If successful, the message sent will be returned.
 
 ```sh
-$ echo Hello, World! | socat - VSOCK-CONNECT:2:4321
-Hello, World!
+$ echo Hello, World from guest! | socat - VSOCK-CONNECT:2:4321
+Hello, World from guest!
+```
+
+## Connecting from host to guest
+
+In this example, a socket connection is made from the host to the guest, and messages are exchanged such that the guest returns messages written by the host.
+
+Start the echo server using `socat` in the guest first:
+
+```sh
+$ socat PIPE VSOCK-LISTEN:6543,fork
+```
+
+The guest served on port `6543`. Next, The example below demonstrates to connect from the virtual machine to the coping port:
+
+```go
+conn, err := socketDevice.Connect(6543)
+if err != nil {
+	return err
+}
+defer conn.Close()
+
+_, err = conn.Write([]byte("Hello, World from Host!"))
+if err != nil {
+	return err
+}
+
+reply := make([]byte, 40)
+n, err := conn.Read(reply)
+if err != nil {
+	return err
+}
+
+log.Println(string(reply[:n])) // Hello, World from Host!
 ```
