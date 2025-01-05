@@ -1,6 +1,13 @@
 - https://developer.apple.com/documentation/virtualization/vzusbmassstoragedevice?language=objc
 - https://developer.apple.com/documentation/virtualization/vzusbcontrollerconfiguration?language=objc
 
+Create USB disk image on macOS:
+```sh
+# format as FAT32
+hdiutil create -size 4g -fs FAT32 -volname "USB" usb_disk.dmg
+```
+
+Write code like below:
 ```go
 config, err := setupVMConfiguration(platformConfig)
 if err != nil {
@@ -17,7 +24,7 @@ usbCtrls := vm.USBControllers()
 
 // Attach USB device
 if len(usbCtrls) > 0 {
-	diskAttachment, err := vz.NewDiskImageStorageDeviceAttachment("<PATH>", isReadOnly)
+	diskAttachment, err := vz.NewDiskImageStorageDeviceAttachment("/path/to/usb_disk.dmg", isReadOnly)
 	if err != nil {
 		log.Fatal(err)
 	}
